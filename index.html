@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jihwan Choi</title>
+<meta name="description" content="Jihwan Choi — incoming B.S. Neural Engineering, University of Illinois Urbana-Champaign">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F6F2;
+    --ink:#181B18;
+    --ink-soft:#4B4F49;
+    --signal:#2C4E8C;
+    --signal-soft:#33705F;
+    --rule:#D7D9D0;
+    --max:680px;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{-webkit-font-smoothing:antialiased;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:18px;
+    line-height:1.62;
+  }
+
+  a{color:var(--signal); text-decoration:none; border-bottom:1px solid rgba(44,78,140,0.35); transition:border-color .15s ease, color .15s ease;}
+  a:hover{border-color:var(--signal);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--signal); outline-offset:3px;}
+
+  main{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:88px 24px 120px;
+  }
+
+  /* ---------- Header ---------- */
+
+  header{margin-bottom:64px;}
+
+  .name{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:44px;
+    letter-spacing:-0.01em;
+    margin:0 0 6px;
+    color:var(--ink);
+  }
+
+  .signal-rule{
+    width:100%;
+    height:10px;
+    margin:14px 0 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .signal-rule svg{display:block; width:100%; height:100%;}
+  .signal-rule path{fill:none; stroke:var(--rule); stroke-width:1;}
+  .signal-dot{
+    fill:var(--signal);
+    animation:travel 3.2s ease-in-out .4s 1 both;
+  }
+  @keyframes travel{
+    0%{ transform:translateX(0); opacity:0; }
+    8%{ opacity:1; }
+    92%{ opacity:1; }
+    100%{ transform:translateX(calc(var(--max) - 6px)); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .signal-dot{ animation:none; opacity:0; }
+  }
+
+  .tagline{
+    font-size:19px;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+    max-width:56ch;
+  }
+
+  .contact-row{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    letter-spacing:0.01em;
+    color:var(--ink-soft);
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 14px;
+  }
+  .contact-row a{border-bottom:1px solid rgba(44,78,140,0.3);}
+  .contact-row span.sep{color:var(--rule);}
+
+  /* ---------- Sections ---------- */
+
+  section{margin-bottom:52px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal-soft);
+    margin:0 0 16px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--rule);
+  }
+
+  .entry{margin-bottom:22px;}
+  .entry:last-child{margin-bottom:0;}
+
+  .entry-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .entry-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:19px;
+    color:var(--ink);
+  }
+
+  .entry-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  .entry-sub{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:2px 0 6px;
+  }
+
+  .entry ul{
+    margin:8px 0 0;
+    padding-left:20px;
+  }
+  .entry li{margin-bottom:5px;}
+  .entry li:last-child{margin-bottom:0;}
+
+  .pub-authors{font-size:16px; margin:4px 0 4px;}
+  .pub-authors .me{color:var(--ink); font-weight:600; font-style:normal;}
+  .pub-venue{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--signal-soft);
+    margin:0 0 8px;
+  }
+
+  .award-list, .skill-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .award-list li{
+    display:flex;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:16.5px;
+  }
+  .award-list li:last-child{border-bottom:none;}
+  .award-year{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--signal-soft);
+    flex-shrink:0;
+    width:44px;
+  }
+
+  .skills-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .skill-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:6px 12px;
+    background:rgba(255,255,255,0.5);
+  }
+
+  footer{
+    margin-top:80px;
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:520px){
+    body{font-size:17px;}
+    .name{font-size:34px;}
+    main{padding:56px 20px 90px;}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1 class="name">Jihwan Choi</h1>
+
+    <div class="signal-rule" aria-hidden="true">
+      <svg viewBox="0 0 680 10" preserveAspectRatio="none">
+        <path d="M0,5 L680,5"></path>
+        <circle class="signal-dot" cx="4" cy="5" r="3"></circle>
+      </svg>
+    </div>
+
+    <p class="tagline">
+      Incoming undergraduate at the University of Illinois Urbana&#8211;Champaign, studying
+      Neural Engineering with a minor in Computer Science. Interested in the interface between
+      computation and biological systems, and in how machine learning models fail.
+    </p>
+
+    <div class="contact-row">
+      <a href="mailto:jihwanc2@illinois.edu">jihwanc2@illinois.edu</a>
+      <span class="sep">/</span>
+      <a href="https://github.com/">GitHub</a>
+      <span class="sep">/</span>
+      <a href="https://scholar.google.com/">Scholar</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="education">
+    <p class="eyebrow" id="education">Education</p>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">University of Illinois Urbana&#8211;Champaign</span>
+        <span class="entry-meta">Incoming 2026</span>
+      </div>
+      <p class="entry-sub">B.S. in Neural Engineering, Minor in Computer Science</p>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Loyalist Collegiate &amp; Vocational Institute</span>
+        <span class="entry-meta">2023 &#8211; 2026</span>
+      </div>
+      <p class="entry-sub">Kingston, Ontario, Canada &#183; Unweighted GPA: 4.0 / 4.0</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="publications">
+    <p class="eyebrow" id="publications">Publications</p>
+    <div class="entry">
+      <p class="entry-title" style="margin-bottom:6px;">
+        Benchmarking Multimodal Large Language Models for Forensic Sciences: A Comprehensive
+        Dataset and Evaluation Framework
+      </p>
+      <p class="pub-authors">
+        Ashmaan Sohail*, Om M. Patel*, <span class="me">Jihwan Choi</span>, Jack C. S. Venditti &amp; Addison J. Wu
+      </p>
+      <p class="pub-venue">IEEE Access, 2025 &#183; * equal contribution</p>
+      <ul>
+        <li>Investigated the integration of large language models into forensic science workflows.</li>
+        <li>Curated and analyzed a forensic dataset of 800+ samples to identify model failure and interpretability patterns.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="honors">
+    <p class="eyebrow" id="honors">Honors &amp; Awards</p>
+    <ul class="award-list">
+      <li><span class="award-year">2025</span><span>John Locke Essay Competition &#8212; High Commendation, Politics (Top 3%)</span></li>
+      <li><span class="award-year">2025</span><span>Canadian Biology Olympiad &#8212; Silver Medal</span></li>
+      <li><span class="award-year">2024</span><span>Waterloo Math Competition &#8212; 3&#215; National Distinction, 3&#215; School Champion</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="leadership">
+    <p class="eyebrow" id="leadership">Leadership</p>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">LCVI HOSA &#8212; Club President</span>
+        <span class="entry-meta">2024 &#8211; Present</span>
+      </div>
+      <ul>
+        <li>Led fundraising that enabled students of any financial background to attend the HOSA Canada Spring Leadership Conference, recruiting 30+ competitors.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">LCVI Mathletes &#8212; Club President</span>
+        <span class="entry-meta">2024 &#8211; Present</span>
+      </div>
+      <ul>
+        <li>Ran weekly problem-solving sessions and led the school team to 4th of 50+ teams at a regional competition.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="experience">
+    <p class="eyebrow" id="experience">Experience</p>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Student Intern &#8212; Kingston Whig-Standard</span>
+      </div>
+      <ul>
+        <li>First student to establish an internship with the paper; covered 20+ cases writing alongside a mentor journalist.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills">
+    <p class="eyebrow" id="skills">Skills</p>
+    <div class="skills-wrap">
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">Java</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">MATLAB</span>
+    </div>
+  </section>
+
+  <footer>
+    Kingston, Ontario &#8594; Urbana&#8211;Champaign, Illinois
+  </footer>
+
+</main>
+</body>
+</html>
