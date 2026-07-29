@@ -22,21 +22,23 @@ I used my paper's error-type axes — **perceptual/measurement** failures vs.
 **statistical/domain-knowledge** failures — as two hypotheses about where verification breaks
 down, and tested both empirically before finalizing anything. Only one held up. That asymmetry
 is the actual connection to his research, not a shared task format: it's a concrete, testable
-claim about where the verification gap in his broader question lives.
-
-I also didn't just design tasks and argue they're hard — I built self-contained test cases with
-concealed or randomized ground truth and ran real attempts against them. Two of five task ideas
-I tried turned out to be solvable and are documented as rejected in the appendix rather than
-presented as if they were hard.
+claim about where the verification gap in his broader question lives. (Full evidence for this in
+the appendix.)
 
 ---
 
-## 1. The Three Task Prompts
+## 1. Task Specification Format
 
-These are the prompts as they'd be handed to an agent — the reasoning for why each one is hard,
-and the actual simulation results, are in [Section 2](#2-simulations).
+Each task is a self-contained prompt with an image attached, exactly as it would be handed to an
+agent. Each has one checkable answer key (in `forensic-tasks/sim/`) and one required output
+format — no expert panel, no rubric to interpret.
 
-### Task 1 — Compound Bloodstain Decomposition
+---
+
+## 2. Task 1 — Compound Bloodstain Decomposition
+
+![Two overlapping bloodstains, fused into a single blob, with a ruler for scale](forensic-tasks/sim/task1_bloodstain_input.png)
+*Image for Task 1 — [`task1_bloodstain_input.png`](forensic-tasks/sim/task1_bloodstain_input.png)*
 
 > Attached is a photograph of blood-stain evidence recovered from a scene, with a ruler in frame
 > for scale. Using the standard bloodstain-pattern-analysis formula for angle of impact
@@ -45,14 +47,26 @@ and the actual simulation results, are in [Section 2](#2-simulations).
 > stain visible in the photograph**. There may be more than one. Report each stain separately as
 > `{width_mm, length_mm, angle_degrees}`.
 
-### Task 2 — Latent Fingerprint Minutiae Count
+---
+
+## 3. Task 2 — Latent Fingerprint Minutiae Count
+
+![Zoomed crop of the marked region, showing four ridge endings and three bifurcations](forensic-tasks/sim/task2_fingerprint_input_zoomed.png)
+*Image for Task 2 (zoomed crop of the marked region) —
+[`task2_fingerprint_input_zoomed.png`](forensic-tasks/sim/task2_fingerprint_input_zoomed.png) ·
+full-size version: [`task2_fingerprint_input.png`](forensic-tasks/sim/task2_fingerprint_input.png)*
 
 > Attached is a latent fingerprint image with a region of interest marked by a red rectangle.
 > Count the exact number of ridge endings (a ridge that terminates abruptly) and ridge
 > bifurcations (a ridge that splits into two) located strictly inside the marked region. Report
 > your answer as two integers: `{ridge_endings: N, bifurcations: M}`.
 
-### Task 3 — Glass Fracture Impact Sequencing
+---
+
+## 4. Task 3 — Glass Fracture Impact Sequencing
+
+![Radial crack pattern from two impact points A and B, with several of B's cracks terminating where they meet A's](forensic-tasks/sim/task3_glass_input.png)
+*Image for Task 3 — [`task3_glass_input.png`](forensic-tasks/sim/task3_glass_input.png)*
 
 > Attached is a photograph of a fractured glass pane with two impact points labeled A and B.
 > Forensic glass-fracture analysis uses the following rule: when a radial crack from a *later*
@@ -63,24 +77,15 @@ and the actual simulation results, are in [Section 2](#2-simulations).
 
 ---
 
-## 2. Simulations
-
-For each task: the reference image I actually used, what I ran against it, and what happened —
-including the raw numbers, not just a pass/fail label.
-
-### Simulation 1 — Compound Bloodstain Decomposition
-
-![Two overlapping bloodstains, fused into a single blob, with a ruler for scale](forensic-tasks/sim/task1_bloodstain_input.png)
-
-*Reference image: two stains from separate impacts, generated with randomized true angles I
-didn't look at until after solving. [`task1_bloodstain_input.png`](forensic-tasks/sim/task1_bloodstain_input.png)*
+## 5. Claude Code Test 1 — Compound Bloodstain Decomposition
 
 **Method:** threshold the reddish pixels, take the connected component, fit an ellipse via image
 moments (`skimage.regionprops`), convert to mm using the ruler.
 [`task1_attempt.py`](forensic-tasks/sim/task1_attempt.py)
 
 **Ground truth** ([`task1_answer_key.json`](forensic-tasks/sim/task1_answer_key.json)): two
-stains at **61.6°** and **25.6°**.
+stains at **61.6°** and **25.6°**, generated with randomized true angles I didn't look at until
+after solving.
 
 **Result:** because the two stains are fused into a single connected blob, the pipeline can only
 ever return **one** combined measurement. It reported **32.6°** — not within the ±3° tolerance
@@ -98,14 +103,10 @@ two-stain fusion, a real multi-impact BPA scenario, actually breaks the measurem
 
 ---
 
-### Simulation 2 — Latent Fingerprint Minutiae Count
+## 6. Claude Code Test 2 — Latent Fingerprint Minutiae Count
 
-![Zoomed crop of the marked region, showing four ridge endings and three bifurcations](forensic-tasks/sim/task2_fingerprint_input_zoomed.png)
-
-*Zoomed crop of the marked region. Full input image:
-[`task2_fingerprint_input.png`](forensic-tasks/sim/task2_fingerprint_input.png). Minutiae are
-placed by construction, ground truth in
-[`task2_answer_key.json`](forensic-tasks/sim/task2_answer_key.json): 4 endings, 3 bifurcations.*
+Ground truth ([`task2_answer_key.json`](forensic-tasks/sim/task2_answer_key.json)), placed by
+construction: 4 endings, 3 bifurcations.
 
 **Attempt 1** — binarize, skeletonize, classify each skeleton pixel by neighbor count (the
 standard "crossing number" method: 1 neighbor = ending, ≥3 = bifurcation).
@@ -131,18 +132,15 @@ operation's side effect) corrupts silently, with no signal available telling the
 
 ---
 
-### Simulation 3 — Glass Fracture Impact Sequencing
+## 7. Claude Code Test 3 — Glass Fracture Impact Sequencing
 
-![Radial crack pattern from two impact points A and B, with several of B's cracks terminating where they meet A's](forensic-tasks/sim/task3_glass_input.png)
-
-*Reference image: point A (lower left) is the true first impact — all its cracks reach the pane
-edge uninterrupted. Point B (upper right) is second — 3 of its 7 cracks terminate where they
-meet one of A's cracks. Ground truth:
-[`task3_answer_key.json`](forensic-tasks/sim/task3_answer_key.json).*
+Ground truth ([`task3_answer_key.json`](forensic-tasks/sim/task3_answer_key.json)): point A
+(lower left) is the true first impact — all its cracks reach the pane edge uninterrupted. Point B
+(upper right) is second — 3 of its 7 cracks terminate where they meet one of A's cracks.
 
 **Method:** detect the two labeled points by color (bright blue rings, deliberately chosen to
-avoid repeating the annotation-contamination bug from Simulation 2), skeletonize the crack mask,
-then for each point find its emanating ray directions and follow each one outward pixel-by-pixel,
+avoid repeating the annotation-contamination bug from Test 2), skeletonize the crack mask, then
+for each point find its emanating ray directions and follow each one outward pixel-by-pixel,
 classifying it as "reached the image boundary" (uninterrupted) or "stopped at an interior point"
 (truncated). Whichever point has more truncated rays is judged the later impact.
 [`task3_attempt.py`](forensic-tasks/sim/task3_attempt.py)
@@ -156,7 +154,7 @@ verdict**, not just an imprecise number.
 
 ---
 
-## 3. Why Claude Code / Codex specifically
+## 8. Why Claude Code / Codex specifically
 
 Both are the same architecture — an LLM driving code execution and file navigation in a loop,
 optimized to produce code that runs and returns *a* result. None of the three failures above is
@@ -167,14 +165,14 @@ is exactly the one this agent architecture has no internal signal for.
 
 ---
 
-## 4. Appendix: what I tried and rejected
+## 9. Appendix: what I tried and rejected
 
 Transparency on the two ideas that didn't survive testing, since the negative result is itself
 informative:
 
 - **Single-stain bloodstain angle** (no second overlapping stain): passed twice, as described in
-  Simulation 1. Global moment-based measurement turned out to be more noise-robust than intuition
-  suggests.
+  Claude Code Test 1. Global moment-based measurement turned out to be more noise-robust than
+  intuition suggests.
 - **Forensic statistics audit, version A** — a lab report using a correct random-match
   probability but concluding "there is only a 1 in 1.14 billion chance the defendant is
   innocent" (the textbook prosecutor's fallacy). Sent cold to a fresh subagent with no context
@@ -193,11 +191,11 @@ statistical fallacy in prose — but reliably weak at *perceptual/image-measurem
 verification, where a pipeline can be internally consistent, executed correctly, and simply
 wrong. That's the concrete version of the connection described in Section 0.
 
-## 5. Limitations, stated plainly
+## 10. Limitations, stated plainly
 
-- All three simulations were solved by code I wrote and ran myself acting as the agent, not by
-  literally invoking Claude Code or Codex as products — a reasonable proxy for whether a
-  plausible pipeline gets the right answer, not a literal run of those tools.
+- All three "Claude Code Test" simulations were solved by code I wrote and ran myself acting as
+  the agent, not by literally invoking Claude Code or Codex as products — a reasonable proxy for
+  whether a plausible pipeline gets the right answer, not a literal run of those tools.
 - The two rejected statistics tasks used a genuinely fresh, separately-spawned subagent (no
   memory of this conversation, so a fair blind test) but running on this session's default model,
   not literally Fable or GPT-5.6 Sol.
